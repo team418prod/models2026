@@ -1,0 +1,19 @@
+{
+  "model_version": "sentiment-bert-v1.0.0",
+  "data_version": "sentiment-dataset-v1.0.0",
+  "label_schema_version": "labels-v1",
+  "serving_contract": {
+    "input": "plain text",
+    "output": ["sentiment", "confidence", "status", "warnings", "explanation", "metadata"]
+  },
+  "fallback_policy": {
+    "low_confidence_threshold": 0.6,
+    "min_text_length": 3,
+    "fallback_mode": "safe_neutral"
+  },
+  "promotion_checks": [
+    "Run scripts/evaluate.py on the promoted weights.",
+    "Review hard cases and monitoring alerts.",
+    "Update configs/model_registry.json together with this file."
+  ]
+}
